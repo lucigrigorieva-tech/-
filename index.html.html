@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ФинЧеллендж</title>
+<meta name="theme-color" content="#101828">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#101828;--muted:#667085;--accent:#18a058;--accent2:#2f80ed;--warn:#f79009;--bad:#d92d20;--line:#e4e7ec}*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}.phone{max-width:460px;margin:0 auto;min-height:100vh;padding:18px 16px 92px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.hello h1{font-size:25px;margin:0}.hello p{margin:4px 0 0;color:var(--muted);font-size:14px}.avatar{width:42px;height:42px;border-radius:16px;background:linear-gradient(135deg,#18a058,#2f80ed);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}.balance{background:linear-gradient(135deg,#101828,#344054);color:white;border-radius:28px;padding:22px;box-shadow:0 14px 30px rgba(16,24,40,.18);margin-bottom:16px}.balance small{opacity:.8}.balance .sum{font-size:36px;font-weight:850;margin:8px 0}.row{display:flex;gap:10px}.pill{flex:1;background:rgba(255,255,255,.12);border-radius:16px;padding:10px}.pill b{display:block;font-size:17px;margin-top:4px}.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(16,24,40,.06)}.card h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:14px}.stat span{font-size:13px;color:var(--muted)}.stat b{display:block;font-size:20px;margin-top:6px}.btn{border:0;border-radius:16px;padding:13px 14px;background:var(--accent);color:white;font-weight:750;font-size:15px;width:100%;cursor:pointer}.btn.secondary{background:#eef4ff;color:#175cd3}.btn.dark{background:#101828}.input,select{width:100%;border:1px solid var(--line);background:white;border-radius:15px;padding:13px;margin:6px 0 10px;font-size:15px}.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:460px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px 18px}.tab{border:0;background:transparent;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}.tab.active{color:var(--accent);font-weight:800}.ico{font-size:21px}.screen{display:none}.screen.active{display:block}.cat{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}.cat:last-child{border-bottom:0}.cat .left{display:flex;align-items:center;gap:10px}.circle{width:40px;height:40px;border-radius:15px;background:#eef4ff;display:flex;align-items:center;justify-content:center}.tag{font-size:12px;padding:5px 9px;border-radius:99px;background:#ecfdf3;color:#027a48}.badtag{background:#fff1f3;color:#c01048}.progress{height:12px;background:#eef2f6;border-radius:99px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#18a058,#84cc16);border-radius:99px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{height:44px;border-radius:14px;background:#eef2f6;display:flex;align-items:center;justify-content:center;font-weight:800;color:#667085}.day.done{background:#dcfae6;color:#067647}.chart{display:flex;align-items:flex-end;height:150px;gap:8px;border-bottom:1px solid var(--line);padding-top:10px}.col{flex:1;background:linear-gradient(180deg,#2f80ed,#84caff);border-radius:10px 10px 0 0;min-height:8px}.muted{color:var(--muted);font-size:14px}.modal{position:fixed;inset:0;background:rgba(16,24,40,.35);display:none;align-items:flex-end;justify-content:center;z-index:5}.modal.show{display:flex}.sheet{width:100%;max-width:460px;background:white;border-radius:28px 28px 0 0;padding:20px}.linkbtn{background:none;border:0;color:#175cd3;font-weight:800;padding:0}.goal{border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}.small{font-size:12px;color:var(--muted)}
+</style>
+</head><body><div class="phone">
+<div class="top"><div class="hello"><h1>ФинЧеллендж</h1><p>7 дней разумных расходов</p></div><div class="avatar">₽</div></div>
+<section id="home" class="screen active"><div class="balance"><small>Остаток бюджета</small><div class="sum" id="leftBig">0 ₽</div><div class="row"><div class="pill">Потрачено<b id="spentMini">0 ₽</b></div><div class="pill">Экономия<b id="saveMini">0 ₽</b></div></div></div><div class="card"><h2>Быстрое действие</h2><div class="row"><button class="btn" onclick="openAdd()">+ Расход</button><button class="btn secondary" onclick="show('budget')">Бюджет</button></div></div><div class="card"><h2>Сегодняшний совет</h2><p class="muted" id="advice">Перед покупкой спроси себя: это нужно или просто хочется?</p></div><div class="card"><h2>Последние расходы</h2><div id="lastList" class="muted">Пока расходов нет</div></div><div class="card"><h2>Быстрый анализ</h2><p id="quickAnalysis" class="muted">Добавь первый расход — и приложение покажет анализ.</p></div></section>
+<section id="budget" class="screen"><div class="card"><h2>Мой бюджет</h2><input class="input" id="budgetInput" type="number" placeholder="Карманные деньги на неделю"><button class="btn" onclick="saveBudget()">Сохранить</button></div><div class="card"><h2>Статистика</h2><div class="grid"><div class="stat"><span>Бюджет</span><b id="budgetStat">0 ₽</b></div><div class="stat"><span>Расходы</span><b id="spentStat">0 ₽</b></div><div class="stat"><span>Импульсные</span><b id="wantStat">0 ₽</b></div><div class="stat"><span>Покупок</span><b id="countStat">0</b></div></div></div></section>
+<section id="expenses" class="screen"><div class="card"><h2>Все расходы</h2><div id="expenseList" class="muted">Пока расходов нет</div></div></section>
+<section id="challenge" class="screen"><div class="card"><h2>Челлендж 7 дней</h2><p class="muted">Отмечай день, если записал расходы и отказался хотя бы от одной необдуманной покупки.</p><div class="days" id="days"></div></div><div class="card"><h2>Прогресс</h2><div class="progress"><div id="prog" class="bar" style="width:0%"></div></div><p class="muted" id="progText">0 из 7 дней</p></div><div class="card"><h2>Задание дня</h2><p class="muted">Выбери одну покупку, которую можно заменить бесплатной или более полезной альтернативой.</p></div></section>
+<section id="goals" class="screen"><div class="card"><h2>Финансовая цель</h2><input class="input" id="goalName" placeholder="Например: наушники"><input class="input" id="goalSum" type="number" placeholder="Стоимость цели"><input class="input" id="goalSave" type="number" placeholder="Сколько откладывать в неделю"><button class="btn" onclick="saveGoal()">Добавить цель</button></div><div class="card"><h2>Мои цели</h2><div id="goalList" class="muted">Целей пока нет</div></div></section>
+<section id="analytics" class="screen"><div class="card"><h2>Расходы по категориям</h2><div id="catList"></div></div><div class="card"><h2>График трат</h2><div class="chart" id="chart"></div></div><div class="card"><h2>Итог челленджа</h2><p id="resultText" class="muted"></p></div></section>
+</div><div class="tabs"><button class="tab active" onclick="show('home')"><span class="ico">🏠</span>Главная</button><button class="tab" onclick="show('expenses')"><span class="ico">🧾</span>Расходы</button><button class="tab" onclick="show('challenge')"><span class="ico">🔥</span>7 дней</button><button class="tab" onclick="show('goals')"><span class="ico">🎯</span>Цели</button><button class="tab" onclick="show('analytics')"><span class="ico">📊</span>Анализ</button></div>
+<div class="modal" id="modal"><div class="sheet"><h2>Новый расход</h2><input class="input" id="name" placeholder="Что купил(а)?"><input class="input" id="amount" type="number" placeholder="Сумма"><select id="category"><option>Еда</option><option>Транспорт</option><option>Учёба</option><option>Развлечения</option><option>Подарки</option><option>Другое</option></select><select id="need"><option value="need">Это было нужно</option><option value="want">Это просто хотелось</option></select><div class="card" style="box-shadow:none;background:#f8fafc;margin:6px 0 12px;padding:12px;border-radius:16px"><b>Анализ покупки</b><p id="purchasePreview" class="small">После ввода суммы приложение подскажет, как эта покупка повлияет на бюджет.</p></div><button class="btn" onclick="addExpense()">Добавить расход</button><br><br><button class="linkbtn" onclick="closeAdd()">Закрыть</button></div></div>
+<script>
+let budget = Number(localStorage.getItem('fc_budget') || 0);
+let expenses = JSON.parse(localStorage.getItem('fc_exp') || '[]');
+let days = JSON.parse(localStorage.getItem('fc_days') || '[false,false,false,false,false,false,false]');
+let goals = JSON.parse(localStorage.getItem('fc_goals') || '[]');
+
+const adv = [
+  'Правило 24 часов: дорогую покупку лучше отложить до завтра.',
+  'Сначала цель — потом траты.',
+  'Записывай даже мелкие покупки: именно они незаметно съедают бюджет.',
+  'Отложи 10% сразу после получения карманных денег.',
+  'Сравни цену и пользу: радость от импульсной покупки часто быстро проходит.'
+];
+
+function el(id){ return document.getElementById(id); }
+function rub(n){ return (Number(n)||0).toLocaleString('ru-RU') + ' ₽'; }
+function spent(){ return expenses.reduce((s,e)=>s + Number(e.amount || 0), 0); }
+function wants(){ return expenses.filter(e=>e.need==='want').reduce((s,e)=>s + Number(e.amount || 0), 0); }
+
+function getExpenseAnalysis(expense){
+  const totalAfter = spent() + Number(expense.amount || 0);
+  const leftAfter = budget - totalAfter;
+  const percent = budget > 0 ? Math.round((Number(expense.amount || 0) / budget) * 100) : 0;
+
+  let text = '';
+  if (expense.need === 'want') {
+    text += `Покупка «${expense.name}» относится к желаниям. Это не плохо, но её можно было отложить и сэкономить ${rub(expense.amount)}. `;
+  } else {
+    text += `Покупка «${expense.name}» отмечена как необходимая. Такие расходы важно учитывать в бюджете заранее. `;
+  }
+
+  if (budget > 0) {
+    text += `Она занимает примерно ${percent}% недельного бюджета. После добавления останется ${rub(leftAfter)}. `;
+    if (leftAfter < 0) text += 'Бюджет превышен — стоит сократить необязательные покупки.';
+    else if (percent >= 30) text += 'Это крупная трата для недели, перед такими покупками лучше подумать заранее.';
+    else if (expense.need === 'want') text += 'Совет: попробуй правило 24 часов перед похожей покупкой.';
+    else text += 'Расход выглядит допустимым, если он действительно был нужен.';
+  } else {
+    text += 'Чтобы анализ был точнее, сначала укажи недельный бюджет.';
+  }
+  return text;
+}
+
+function makeTotalAnalysis(){
+  const s = spent();
+  const w = wants();
+  const left = budget - s;
+  if (!expenses.length) return 'Добавь первый расход — и приложение покажет анализ.';
+
+  let topCat = '';
+  const cats = {};
+  expenses.forEach(e => cats[e.cat] = (cats[e.cat] || 0) + Number(e.amount || 0));
+  const sorted = Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  if (sorted.length) topCat = sorted[0][0];
+
+  let msg = `Записано покупок: ${expenses.length}. Всего потрачено: ${rub(s)}. `;
+  if (budget > 0) msg += `Остаток бюджета: ${rub(left)}. `;
+  msg += `Потенциальная экономия на покупках «хотелось»: ${rub(w)}. `;
+  if (topCat) msg += `Больше всего денег ушло на категорию «${topCat}». `;
+
+  if (budget > 0 && left < 0) msg += 'Вывод: расходы превысили бюджет, нужно пересмотреть необязательные покупки.';
+  else if (w > s * 0.4) msg += 'Вывод: большая часть расходов — желания, стоит попробовать финансовый детокс.';
+  else if (w === 0) msg += 'Вывод: траты выглядят осознанными, но важно продолжать вести учёт.';
+  else msg += 'Вывод: бюджет контролируется, но есть покупки, на которых можно было сэкономить.';
+  return msg;
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  el(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if (window.event && event.currentTarget) event.currentTarget.classList.add('active');
+  render();
+}
+
+function openAdd(){
+  el('modal').classList.add('show');
+  updatePurchasePreview();
+}
+function closeAdd(){ el('modal').classList.remove('show'); }
+
+function saveBudget(){
+  const value = Number(el('budgetInput').value);
+  budget = isNaN(value) ? 0 : value;
+  localStorage.setItem('fc_budget', String(budget));
+  render();
+}
+
+function addExpense(){
+  const nameInput = el('name');
+  const amountInput = el('amount');
+  const categoryInput = el('category');
+  const needInput = el('need');
+
+  const purchaseName = (nameInput.value || '').trim();
+  const rawAmount = String(amountInput.value || '').replace(',', '.');
+  const purchaseAmount = Number(rawAmount);
+
+  if (!purchaseName || !purchaseAmount || purchaseAmount <= 0) {
+    alert('Заполни название и сумму. Сумма должна быть больше 0.');
+    return;
+  }
+
+  const expense = {
+    name: purchaseName,
+    amount: purchaseAmount,
+    cat: categoryInput.value,
+    need: needInput.value,
+    date: new Date().toLocaleDateString('ru-RU'),
+    day: new Date().getDay(),
+    analysis: getExpenseAnalysis({name: purchaseName, amount: purchaseAmount, cat: categoryInput.value, need: needInput.value})
+  };
+
+  expenses.push(expense);
+  localStorage.setItem('fc_exp', JSON.stringify(expenses));
+
+  nameInput.value = '';
+  amountInput.value = '';
+  closeAdd();
+  show('analytics');
+  render();
+}
+
+function updatePurchasePreview(){
+  const nameValue = (el('name')?.value || 'эта покупка').trim();
+  const amountValue = Number(String(el('amount')?.value || 0).replace(',', '.'));
+  const needValue = el('need')?.value || 'need';
+  const preview = el('purchasePreview');
+  if (!preview) return;
+
+  if (!amountValue || amountValue <= 0) {
+    preview.textContent = 'После ввода суммы приложение подскажет, как эта покупка повлияет на бюджет.';
+    return;
+  }
+  preview.textContent = getExpenseAnalysis({name: nameValue || 'эта покупка', amount: amountValue, need: needValue});
+}
+
+function toggleDay(i){
+  days[i]=!days[i];
+  localStorage.setItem('fc_days', JSON.stringify(days));
+  render();
+}
+
+function saveGoal(){
+  const goalNameValue = (el('goalName').value || '').trim();
+  const goalSumValue = Number(el('goalSum').value);
+  const goalSaveValue = Number(el('goalSave').value) || 0;
+  if(!goalNameValue || !goalSumValue) return;
+  goals.push({name:goalNameValue,sum:goalSumValue,save:goalSaveValue});
+  localStorage.setItem('fc_goals', JSON.stringify(goals));
+  el('goalName').value=''; el('goalSum').value=''; el('goalSave').value='';
+  render();
+}
+
+function render(){
+  const s = spent(), w = wants();
+  el('leftBig').textContent = rub(budget-s);
+  el('spentMini').textContent = rub(s);
+  el('saveMini').textContent = rub(w);
+  el('budgetInput').value = budget || '';
+  el('budgetStat').textContent = rub(budget);
+  el('spentStat').textContent = rub(s);
+  el('wantStat').textContent = rub(w);
+  el('countStat').textContent = expenses.length;
+  el('advice').textContent = adv[Math.floor(Math.random()*adv.length)];
+
+  const lastHtml = expenses.slice(-4).reverse().map(e=>`<div class='cat'><div class='left'><div class='circle'>${e.need==='want'?'💭':'✅'}</div><div><b>${e.name}</b><div class='small'>${e.cat} · ${e.date}</div></div></div><b>${rub(e.amount)}</b></div>`).join('');
+  el('lastList').innerHTML = lastHtml || 'Пока расходов нет';
+
+  if (el('quickAnalysis')) el('quickAnalysis').textContent = makeTotalAnalysis();
+
+  el('expenseList').innerHTML = expenses.slice().reverse().map(e=>`<div class='cat'><div class='left'><div class='circle'>${e.cat==='Еда'?'🍔':e.cat==='Транспорт'?'🚌':e.cat==='Учёба'?'📚':e.cat==='Развлечения'?'🎮':e.cat==='Подарки'?'🎁':'💸'}</div><div><b>${e.name}</b><div class='small'>${e.cat} · ${e.date} <span class='tag ${e.need==='want'?'badtag':''}'>${e.need==='want'?'хотелось':'нужно'}</span><br>${e.analysis || ''}</div></div></div><b>${rub(e.amount)}</b></div>`).join('') || 'Пока расходов нет';
+
+  let daysHtml = '';
+  days.forEach((d,i)=>daysHtml += `<div class='day ${d?'done':''}' onclick='toggleDay(${i})'>${i+1}</div>`);
+  el('days').innerHTML = daysHtml;
+  const done = days.filter(Boolean).length;
+  el('prog').style.width = (done/7*100)+'%';
+  el('progText').textContent = done+' из 7 дней';
+
+  el('goalList').innerHTML = goals.map(g=>`<div class='goal'><b>${g.name}</b><p class='small'>Цена: ${rub(g.sum)} · Откладывать: ${rub(g.save)}/нед.</p><div class='progress'><div class='bar' style='width:${Math.min(100,(w/g.sum*100)||0)}%'></div></div><p class='small'>Срок накопления: ${g.save?Math.ceil(g.sum/g.save)+' нед.':'укажи сумму накопления'}</p></div>`).join('') || 'Целей пока нет';
+
+  const cats = {};
+  expenses.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+Number(e.amount||0));
+  el('catList').innerHTML = Object.entries(cats).map(([c,v])=>`<div class='cat'><b>${c}</b><span>${rub(v)}</span></div>`).join('') || '<p class="muted">Недостаточно данных</p>';
+
+  const max = Math.max(...expenses.map(e=>Number(e.amount||0)),1);
+  el('chart').innerHTML = expenses.slice(-7).map(e=>`<div class='col' title='${e.name}' style='height:${Math.max(8,Number(e.amount||0)/max*145)}px'></div>`).join('');
+
+  const last = expenses[expenses.length-1];
+  el('resultText').innerHTML = `${makeTotalAnalysis()}${last ? '<br><br><b>Анализ последней покупки:</b> ' + (last.analysis || '') : ''}`;
+}
+
+document.addEventListener('input', function(e){
+  if (['name','amount','need','category'].includes(e.target.id)) updatePurchasePreview();
+});
+
+render();
+</script></body></html>
